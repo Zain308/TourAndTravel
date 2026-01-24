@@ -1,6 +1,7 @@
 import { Component } from "react";
 import "./NavBar.css";
 import { MenuItems } from "./MenuItems";
+import { Link } from "react-router-dom";
 
 
 class Navbar extends Component {
@@ -21,9 +22,9 @@ class Navbar extends Component {
         <ul className={this.state.clicked ? "nav-menu active" :"nav-menu"}>
             {MenuItems.map((item,index)=>(
                 <li key={index}>
-                    <a className={item.cName} href={item.url}>
+                    <Link className={item.cName} to={item.url}>
                         <i className={item.icon}></i> {item.title}
-                    </a>
+                    </Link>
                 </li>
             ))}
         </ul>
